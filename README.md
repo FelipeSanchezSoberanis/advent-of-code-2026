@@ -1,0 +1,30 @@
+# Advent of Code 2026 (Java)
+
+Solutions for [Advent of Code 2026](https://adventofcode.com/2026) implemented in Java.
+
+## Progress
+
+**Total Stars:** 4 ⭐
+
+| Day | Part 1 | Part 2 | Solution | Tests |
+| --- | ------ | ------ | -------- | ----- |
+| Day 01 | ⭐ | ⭐ | [Day01.java](app/src/main/java/org/example/Day01.java) | [Day01Test.java](app/src/test/java/org/example/Day01Test.java) |
+| Day 02 | ⭐ | ⭐ | [Day02.java](app/src/main/java/org/example/Day02.java) | [Day02Test.java](app/src/test/java/org/example/Day02Test.java) |
+
+## Tech Stack
+
+- **Language:** Java 25
+- **Build Tool:** Gradle
+- **Testing:** JUnit 5 (Jupiter)
+
+## Project Structure
+
+- `app/src/main/java/org/example/` — Daily puzzle solutions (`Day01.java`, `Day02.java`, ...)
+- `app/src/main/resources/input/` — Puzzle inputs and example inputs
+- `app/src/test/java/org/example/` — JUnit 5 test suites for each day
+
+## Running Tests
+
+```bash
+./gradlew test
+```
