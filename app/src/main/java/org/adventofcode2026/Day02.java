@@ -1,4 +1,4 @@
-package org.example;
+package org.adventofcode2026;
 
 import java.io.IOException;
 import java.nio.file.Files;

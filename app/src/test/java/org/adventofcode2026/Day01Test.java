@@ -1,4 +1,4 @@
-package org.example;
+package org.adventofcode2026;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
