@@ -6,6 +6,8 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
 
 public class Day03 {
@@ -81,6 +83,41 @@ public class Day03 {
     return squares;
   }
 
+  public Integer solvePart02() {
+    AtomicInteger squares = new AtomicInteger(0);
+    this.grid.forEach(
+        (cornerOneCharacter, cornerOneCoordinate) -> {
+          if (!cornerOneCharacter.equals('#')) return;
+          this.grid.forEach(
+              (cornerTwoCharacter, cornerTwoCoordinate) -> {
+                if (!cornerTwoCharacter.equals('#')
+                    || cornerOneCoordinate.equals(cornerTwoCoordinate)) return;
+
+                Integer deltaI = cornerTwoCoordinate.i() - cornerOneCoordinate.i();
+                Integer deltaJ = cornerTwoCoordinate.j() - cornerOneCoordinate.j();
+
+                Coordinate cornerThreeCoordinate =
+                    new Coordinate(
+                        cornerOneCoordinate.i() + deltaJ, cornerOneCoordinate.j() - deltaI);
+                if (!this.grid
+                    .get(cornerThreeCoordinate.i(), cornerThreeCoordinate.j())
+                    .map(character -> character.equals('#'))
+                    .orElse(false)) return;
+
+                Coordinate cornerFourCoordinate =
+                    new Coordinate(
+                        cornerThreeCoordinate.i() + deltaI, cornerThreeCoordinate.j() + deltaJ);
+                if (!this.grid
+                    .get(cornerFourCoordinate.i(), cornerFourCoordinate.j())
+                    .map(character -> character.equals('#'))
+                    .orElse(false)) return;
+
+                squares.addAndGet(1);
+              });
+        });
+    return squares.get() / 4;
+  }
+
   record Coordinate(Integer i, Integer j) {}
 
   class Grid<T> {
@@ -98,6 +135,23 @@ public class Day03 {
 
     public Coordinate getSize() {
       return new Coordinate(this.grid.size(), this.grid.get(0).size());
+    }
+
+    public void forEach(BiConsumer<T, Coordinate> biConsumer) {
+      for (Integer i = 0; i < this.getSize().i(); i++) {
+        for (Integer j = 0; j < this.getSize().j(); j++) {
+          biConsumer.accept(this.get(i, j).orElseThrow(), new Coordinate(i, j));
+        }
+      }
+    }
+
+    public void prettyPrint() {
+      for (Integer i = 0; i < this.getSize().i(); i++) {
+        for (Integer j = 0; j < this.getSize().j(); j++) {
+          this.get(i, j).ifPresent(k -> System.out.print(k));
+        }
+        System.out.println();
+      }
     }
   }
 }
