@@ -49,3 +49,4 @@ build
 
 app/bin/
 .settings/
+app/.settings/
